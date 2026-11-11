@@ -1,0 +1,30 @@
+# Agent Builder
+A file-native agent that helps build agents through increasing context, based on Darryl's teaching method. Run it with an assistant that can read and edit files. No model key or package installation is required for the baseline.
+
+## Start
+1. Open this folder with your assistant.
+2. Say: “Read AGENTS.md. Help me build an agent. Begin with the workspace, inspect what is already available, and ask only the next necessary questions.”
+3. Describe the work and provide approved or fictional source material.
+4. The builder produces a brief, sourced knowledge, flow, integration research, discoverable skills, tests and operating instructions incrementally.
+
+## Optional local helper (Python 3.10+)
+`python scripts/builder.py init /path/to/new-project --name "Support agent"`
+`python scripts/builder.py questions knowledge`
+`python scripts/builder.py validate /path/to/new-project`
+`python -m unittest discover -s tests -v`
+The init target must not exist: existing work is never overwritten. Helpers do not connect services or execute generated agents.
+
+## Contents
+- docs/method.md: method, checkpoints and interview approach
+- config/stages.json: question bank
+- .agents/skills/: discoverable builder skills
+- templates/: integration and evaluation templates
+- examples/: fictional class project
+- raw/ and wiki/: original Agent in a Folder sourced-wiki foundation
+- devplan/: scope and validation status
+
+## Limits
+Actual reasoning, web research and file edits require a host assistant. No live API integration, scheduler, credential store or production deployment is bundled. Test records are examples, not proof of real-world accuracy. Use host-level controls for security.
+
+## Attribution
+Includes the MIT-licensed Agent in a Folder template by oruenboi at commit 871c2f0ce81d48f92c4ec71f561edeec895221a2, https://github.com/oruenboi/agent-in-a-folder. Original LICENSE, bootstrap and nested wiki/raw instructions retained. The initial fictional glossary example remains explicitly separate from the builder method. Darryl's method is captured from the user's project discussion; engineering safeguards and CLI are proposed implementation additions. No remote repository has been published.

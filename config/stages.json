@@ -1,0 +1,82 @@
+[
+  {
+    "id": "workspace",
+    "title": "Establish workspace",
+    "questions": [
+      "New agent or improvement?",
+      "Where will it live and run?",
+      "What existing work must be preserved?"
+    ],
+    "output": "Workspace and retrieval check"
+  },
+  {
+    "id": "knowledge",
+    "title": "Build knowledge",
+    "questions": [
+      "What work and outcome should it handle?",
+      "Show one task and a good result.",
+      "Which sources, policies and examples should it learn?",
+      "Which source wins conflicts?"
+    ],
+    "output": "Sourced knowledge and gaps"
+  },
+  {
+    "id": "context",
+    "title": "Develop progressively",
+    "questions": [
+      "What did we misunderstand?",
+      "What should change in this example?"
+    ],
+    "output": "Decisions and refined brief"
+  },
+  {
+    "id": "flow",
+    "title": "Map workflow",
+    "questions": [
+      "What starts the task?",
+      "What decisions and exceptions occur?",
+      "When must it ask a person?"
+    ],
+    "output": "Flow with handoffs"
+  },
+  {
+    "id": "integrations",
+    "title": "Research capabilities",
+    "questions": [
+      "Which systems and organisations are in scope?",
+      "What must be read, created or updated?",
+      "Is a sandbox available?"
+    ],
+    "output": "Verified capability map"
+  },
+  {
+    "id": "skills",
+    "title": "Build discoverable skills",
+    "questions": [
+      "What would someone ask to invoke this?",
+      "What inputs are essential?",
+      "What should happen on failure?"
+    ],
+    "output": "Skills with metadata and tests"
+  },
+  {
+    "id": "validation",
+    "title": "Test complete workflows",
+    "questions": [
+      "Give an ordinary and difficult case.",
+      "What is a serious error?",
+      "What proves readiness?"
+    ],
+    "output": "Evidence and regression checks"
+  },
+  {
+    "id": "operation",
+    "title": "Operate within boundaries",
+    "questions": [
+      "Manual, scheduled or event-driven?",
+      "What actions need approval?",
+      "Who receives exceptions and maintains it?"
+    ],
+    "output": "Operating plan; schedules remain inactive"
+  }
+]
