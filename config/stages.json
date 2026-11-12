@@ -75,7 +75,13 @@
     "questions": [
       "Manual, scheduled or event-driven?",
       "What actions need approval?",
-      "Who receives exceptions and maintains it?"
+      "Who receives exceptions and maintains it?",
+      "Which role owns each workflow, and where does its responsibility end?",
+      "Which routine flows already exist?",
+      "What action, data, recipient and budget limits bound autonomy?",
+      "When is proactive preparation useful, and when may it act?",
+      "Who reviews learning proposals and approves changes?",
+      "What run evidence and rollback should be retained?"
     ],
     "output": "Operating plan; schedules remain inactive"
   }

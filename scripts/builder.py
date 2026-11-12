@@ -1,5 +1,6 @@
 """Offline scaffolding helper. Never calls an LLM or external service."""
-import argparse,json,shutil
+import argparse,json,shutil,uuid
+from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def init(target,name):
@@ -14,6 +15,29 @@ def init(target,name):
  (target/'docs/brief.md').write_text('# '+name+'\n\nOutcome: unresolved\nScope: unresolved\nAuthority: no external actions approved\n')
  (target/'devplan/todo.md').write_text('# Build TODO\n- [ ] Gather approved sources\n- [ ] Validate knowledge\n- [ ] Draft flow\n- [ ] Research integrations\n- [ ] Build skills\n- [ ] Test and review\n')
  (target/'project.json').write_text(json.dumps({'name':name,'stage':'workspace','status':'draft','external_actions':False},indent=2))
+ upgrade(target)
+def upgrade(target):
+ p=Path(target)
+ if not (p/'project.json').is_file(): raise ValueError('Not a builder project')
+ for folder in ['registry','workflows','runs/events','learning/proposals']:
+  (p/folder).mkdir(parents=True,exist_ok=True)
+ for file in ['registry/agents.json','workflows/catalog.json']:
+  try:
+   with (p/file).open('x') as f: f.write('[]\n')
+  except FileExistsError: pass
+
+def event(target,run_id,workflow_id,agent_id,status,summary):
+ p=Path(target)
+ if status not in ['started','succeeded','failed','blocked','cancelled']: raise ValueError('Invalid status')
+ agents=json.loads((p/'registry/agents.json').read_text())
+ flows=json.loads((p/'workflows/catalog.json').read_text())
+ if not any(a['agent_id']==agent_id for a in agents): raise ValueError('Unknown agent')
+ if not any(w['workflow_id']==workflow_id for w in flows): raise ValueError('Unknown workflow')
+ record=dict(event_id=uuid.uuid4().hex,run_id=run_id,workflow_id=workflow_id,agent_id=agent_id,status=status,summary=summary,time=datetime.now(timezone.utc).isoformat())
+ dest=p/'runs/events'/(record['event_id']+'.json')
+ with dest.open('x') as f: json.dump(record,f,indent=2)
+ return dest
+
 def validate(target):
  p=Path(target)
  return [f for f in ['AGENTS.md','docs/brief.md','devplan/todo.md','project.json','wiki/AGENTS.md','raw/AGENTS.md'] if not (p/f).is_file()]
@@ -22,10 +46,15 @@ def main():
  b=s.add_parser('init');b.add_argument('target');b.add_argument('--name',required=True)
  b=s.add_parser('questions');b.add_argument('stage',choices=[x['id'] for x in json.loads((ROOT/'config/stages.json').read_text())])
  b=s.add_parser('validate');b.add_argument('target')
+ b=s.add_parser('upgrade');b.add_argument('target')
+ b=s.add_parser('event');b.add_argument('target')
+ for field in ['run-id','workflow-id','agent-id','status','summary']: b.add_argument('--'+field,required=True)
  args=a.parse_args()
  if args.command=='init':
   try: init(args.target,args.name)
   except FileExistsError: a.error('Target exists. Inspect and merge manually; nothing overwritten.')
+ elif args.command=='upgrade': upgrade(args.target)
+ elif args.command=='event': print(event(args.target,args.run_id,args.workflow_id,args.agent_id,args.status,args.summary))
  elif args.command=='questions':
   print(json.dumps(next(x for x in json.loads((ROOT/'config/stages.json').read_text()) if x['id']==args.stage),indent=2))
  else:

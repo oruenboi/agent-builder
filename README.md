@@ -28,3 +28,7 @@ Actual reasoning, web research and file edits require a host assistant. No live 
 
 ## Attribution
 Includes the MIT-licensed Agent in a Folder template by oruenboi at commit 871c2f0ce81d48f92c4ec71f561edeec895221a2, https://github.com/oruenboi/agent-in-a-folder. Original LICENSE, bootstrap and nested wiki/raw instructions retained. The initial fictional glossary example remains explicitly separate from the builder method. Darryl's method is captured from the user's project discussion; engineering safeguards and CLI are proposed implementation additions. No remote repository has been published.
+
+## Operating records (v2)
+See docs/operating-model.md and templates/*-record.json. New projects include registry/agents.json, workflows/catalog.json, runs/events/ and learning/proposals/. Existing projects can be upgraded with `python scripts/builder.py upgrade PATH`; existing records are preserved.
+Record a local event using `python scripts/builder.py event PATH --run-id RUN --workflow-id FLOW --agent-id AGENT --status started --summary "Synthetic check"`. Agent and workflow IDs must already be registered. Each invocation creates a new immutable event; it never starts a real workflow. These records are not a substitute for secured audit storage.
