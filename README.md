@@ -32,3 +32,6 @@ Includes the MIT-licensed Agent in a Folder template by oruenboi at commit 871c2
 ## Operating records (v2)
 See docs/operating-model.md and templates/*-record.json. New projects include registry/agents.json, workflows/catalog.json, runs/events/ and learning/proposals/. Existing projects can be upgraded with `python scripts/builder.py upgrade PATH`; existing records are preserved.
 Record a local event using `python scripts/builder.py event PATH --run-id RUN --workflow-id FLOW --agent-id AGENT --status started --summary "Synthetic check"`. Agent and workflow IDs must already be registered. Each invocation creates a new immutable event; it never starts a real workflow. These records are not a substitute for secured audit storage.
+
+## Communication design
+Use docs/communication-design.md, the communication-design skill and templates/message.json. Offline validation: `python scripts/validate_message.py templates/message.json`. It checks structure and vocabulary only; no transport, authentication, deduplication service or lifecycle engine is implemented.

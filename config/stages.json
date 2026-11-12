@@ -70,6 +70,19 @@
     "output": "Evidence and regression checks"
   },
   {
+    "id": "communication-design",
+    "title": "Design agent communication",
+    "questions": [
+      "Who knows, decides, executes and verifies?",
+      "Which routes and message types are necessary?",
+      "How are acceptance and completion acknowledged?",
+      "Which evidence and plan version must travel?",
+      "How should dissent, duplicates, late replies and cancellation be resolved?",
+      "What data and permissions must remain restricted?"
+    ],
+    "output": "Routing, handoff and exception contract"
+  },
+  {
     "id": "operation",
     "title": "Operate within boundaries",
     "questions": [
