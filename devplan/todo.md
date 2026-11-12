@@ -34,4 +34,4 @@
 - [x] Adapt repository positioning for practical personal use; retain upstream MIT attribution.
 - [x] 24 tests and both offline validators pass; diff whitespace check passes. Inspected tracked files and scanned 82 history blobs for common secret patterns; no findings (not an exhaustive security guarantee).
 - [x] Align method documentation to seven checkpoints with progressive prompting throughout.
-- [ ] Publish to the authenticated owner’s GitHub account and verify remote commit.
+- [x] Published to https://github.com/oruenboi/agent-builder using GitHub CLI. Verified public visibility, MIT license and release commit ff1557a3b371f519a0c515e56401b85dfba192d2 on main. No GitHub CI checks are configured.
