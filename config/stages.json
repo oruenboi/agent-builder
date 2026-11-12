@@ -5,7 +5,9 @@
     "questions": [
       "New agent or improvement?",
       "Where will it live and run?",
-      "What existing work must be preserved?"
+      "What existing work must be preserved?",
+      "Will this agent maintain its own to-do file or use an existing builtin kanban?",
+      "Which tracker is authoritative, and who owns updates and conflict resolution?"
     ],
     "output": "Workspace and retrieval check"
   },

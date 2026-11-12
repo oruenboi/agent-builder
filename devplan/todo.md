@@ -24,3 +24,8 @@
 - [x] Communication/handoff design applies to every individual agent, including human-facing interactions.
 - [x] Init and upgrade create inactive communication contracts without replacing existing ones.
 - [x] 20 tests pass, including new scaffold contract and preservation cases.
+
+## Required per-agent task tracking
+- [x] Default local operational to-do, explicit tracker configuration and preservation-safe upgrades.
+- [x] Add ownership/status/conflict guidance and local locking/revision updater.
+- [x] 24 tests pass; builtin board integration remains unimplemented.

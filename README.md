@@ -39,3 +39,6 @@ Use docs/communication-design.md, the communication-design skill and templates/m
 Design deliverables explicitly for both agents and organisations: read docs/deliverable-design.md. Use templates/deliverable.json and `python scripts/validate_deliverable.py templates/deliverable.json`. Structural validation is not verified quality, authority or delivery.
 
 Communication and handoffs are part of individual agent design, not only orchestration. Init and upgrade create docs/communication-contract.json with inactive defaults, preserving existing contracts. Define human-facing handoffs as carefully as agent-facing ones.
+
+## Task tracking for every agent
+New and upgraded projects get an operational local task list and explicit tracker configuration. See docs/task-management.md. The local updater supports locks and revision checks; builtin kanban adapters are not implemented.

@@ -17,3 +17,5 @@ Read docs/operating-model.md. Maintain distinct agent register, workflow catalog
 For multi-agent planning read docs/communication-design.md and select the communication-design skill. Payload validation is not identity verification, authorization or delivery acknowledgement.
 
 Design deliverables explicitly for both agents and organisations: read docs/deliverable-design.md. Use templates/deliverable.json and `python scripts/validate_deliverable.py templates/deliverable.json`. Structural validation is not verified quality, authority or delivery.
+
+Every agent must have a to-do mechanism. Read docs/task-management.md. This builder maintains devplan/todo.md; generated agents default to tasks/todo.json. If choosing an existing builtin kanban, record and verify its actual integration rather than assuming one.
