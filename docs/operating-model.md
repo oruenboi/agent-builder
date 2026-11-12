@@ -20,3 +20,6 @@ The offline helper creates structured registries and stores immutable run-event 
 
 ## Coordination
 Roles may share knowledge, reusable skills and independent verification. Assign clear decision rights and one controlled external execution path per consequential operation. Coordinate writers with version checks or an appropriate transactional store; never let independent agents overwrite shared state blindly. The current JSON catalogs are single-writer planning files, not a multi-writer database. Event files use unique names and exclusive creation to avoid overwriting existing events.
+
+## Two parts
+Part 1 builds an individual agent using the context-first method. Part 2 orchestrates agents, beginning with planning from the register and workflow catalog. Planning is not the whole of orchestration: task allocation, handoffs, coordinated execution, monitoring, exception handling and improvement follow. This repository implements planning records and local run-event capture, not a distributed orchestration engine.
