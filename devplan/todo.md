@@ -14,3 +14,8 @@
 - [x] Add communication-design skill, questions, contract and example envelope.
 - [x] Add offline envelope validator and six validation tests (12 total tests passing).
 - [ ] Validate delivery, acknowledgement, duplicate/cancellation handling and authentication in actual host runtime; no transport implemented.
+
+## Deliverable design
+- [x] Add explicit owner/consumer, format, evidence, review, lifecycle/version/access and handoff contract.
+- [x] Add discoverable skill, questions and offline validator.
+- [x] 18 tests pass; actual quality, approval and delivery verification require host integration.

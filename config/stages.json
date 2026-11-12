@@ -30,6 +30,17 @@
     "output": "Decisions and refined brief"
   },
   {
+    "id": "deliverable-design",
+    "title": "Design deliverables",
+    "questions": [
+      "What useful output and downstream decision are required?",
+      "Who produces, consumes, verifies and accepts it?",
+      "What format, schema, evidence and quality criteria apply?",
+      "How are versions, access, corrections and handoff managed?"
+    ],
+    "output": "Deliverable contracts linked to agent roles and workflows"
+  },
+  {
     "id": "flow",
     "title": "Map workflow",
     "questions": [

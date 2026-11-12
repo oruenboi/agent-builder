@@ -15,3 +15,5 @@ This is a file-native agent operated by an existing capable assistant, not an au
 Read docs/operating-model.md. Maintain distinct agent register, workflow catalog and run ledger. Draft learning proposals separately; never silently promote them into instructions or permissions. Routine flows and proactive candidates remain inactive unless explicitly authorized.
 
 For multi-agent planning read docs/communication-design.md and select the communication-design skill. Payload validation is not identity verification, authorization or delivery acknowledgement.
+
+Design deliverables explicitly for both agents and organisations: read docs/deliverable-design.md. Use templates/deliverable.json and `python scripts/validate_deliverable.py templates/deliverable.json`. Structural validation is not verified quality, authority or delivery.
