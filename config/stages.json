@@ -41,6 +41,22 @@
     "output": "Deliverable contracts linked to agent roles and workflows"
   },
   {
+    "id": "communication-design",
+    "title": "Design individual agent communication and handoffs",
+    "questions": [
+      "How does this agent receive requests and respond to people or agents?",
+      "Which senders, channels and recipients are permitted?",
+      "What context must accompany incoming and outgoing handoffs?",
+      "Who knows, decides, executes and verifies?",
+      "Which routes and message types are necessary?",
+      "How are acceptance and completion acknowledged?",
+      "Which evidence and plan version must travel?",
+      "How should dissent, duplicates, late replies and cancellation be resolved?",
+      "What data and permissions must remain restricted?"
+    ],
+    "output": "Routing, handoff and exception contract"
+  },
+  {
     "id": "flow",
     "title": "Map workflow",
     "questions": [
@@ -79,19 +95,6 @@
       "What proves readiness?"
     ],
     "output": "Evidence and regression checks"
-  },
-  {
-    "id": "communication-design",
-    "title": "Design agent communication",
-    "questions": [
-      "Who knows, decides, executes and verifies?",
-      "Which routes and message types are necessary?",
-      "How are acceptance and completion acknowledged?",
-      "Which evidence and plan version must travel?",
-      "How should dissent, duplicates, late replies and cancellation be resolved?",
-      "What data and permissions must remain restricted?"
-    ],
-    "output": "Routing, handoff and exception contract"
   },
   {
     "id": "operation",

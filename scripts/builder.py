@@ -25,6 +25,10 @@ def upgrade(target):
   try:
    with (p/file).open('x') as f: f.write('[]\n')
   except FileExistsError: pass
+ contract={'agent_id':'unassigned','status':'draft','inbound_channels':[], 'permitted_senders':[], 'outbound_recipients':[], 'message_types':[], 'required_context':['task','scope','expected_output','evidence_refs'], 'acknowledgement_policy':'Confirm task acceptance separately from receipt', 'handoff_inputs':[], 'handoff_outputs':[], 'acceptance_owner':'unassigned','escalation_owner':'unassigned','timeout_policy':'Stop and reconcile uncertain state before retry','cancellation_policy':'Confirm actual state before reporting cancellation','data_boundaries':'No secrets; authorized minimum data only','authority':'No external communication authorized'}
+ try:
+  with (p/'docs/communication-contract.json').open('x') as f: json.dump(contract,f,indent=2)
+ except FileExistsError: pass
 
 def event(target,run_id,workflow_id,agent_id,status,summary):
  p=Path(target)

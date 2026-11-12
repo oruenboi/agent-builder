@@ -30,3 +30,16 @@ class Records(unittest.TestCase):
    (p/'registry/agents.json').write_text('[{"agent_id":"a"}]');(p/'workflows/catalog.json').write_text('[{"workflow_id":"w"}]')
    a=builder.event(p,'r','w','a','started','x');b=builder.event(p,'r','w','a','succeeded','y');self.assertNotEqual(a,b);self.assertEqual(len(list((p/'runs/events').glob('*.json'))),2)
    with self.assertRaises(ValueError):builder.event(p,'r','w','a','invented','x')
+
+class IndividualCommunication(unittest.TestCase):
+ def test_scaffold_contract(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'p';builder.init(p,'Single agent')
+   c=json.loads((p/'docs/communication-contract.json').read_text())
+   self.assertEqual(c['outbound_recipients'],[])
+   self.assertEqual(c['authority'],'No external communication authorized')
+ def test_upgrade_keeps_contract(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'p';builder.init(p,'Single agent');f=p/'docs/communication-contract.json'
+   f.write_text('{"owner":"preserve-me"}');builder.upgrade(p)
+   self.assertEqual(json.loads(f.read_text()),{'owner':'preserve-me'})

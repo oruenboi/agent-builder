@@ -1,6 +1,6 @@
 ---
 name: builder-communication-design
-description: Use when planning how multiple agents exchange work, evidence, decisions and exceptions. Produces a routing and handoff contract, not a messaging service.
+description: Use when designing any individual agent’s communications and human or agent handoffs, or composing those contracts across an organisation. Produces a routing and handoff contract, not a messaging service.
 ---
 # Design organizational communication
 Read AGENTS.md and docs/communication-design.md. Inspect agent register and workflow catalog before asking questions.
@@ -11,3 +11,5 @@ Read AGENTS.md and docs/communication-design.md. Inspect agent register and work
 5. Define duplicates, late results, stale versions, refusals, conflicting conclusions and lost acknowledgements. Check uncertain execution before retrying.
 6. Walk a normal handoff, an adverse case and a dissent case with synthetic messages. Save proposed contracts and test evidence; do not claim runtime enforcement.
 Use templates/message.json and docs/communication-design.md. Actual external messaging still needs authorized connectors and runtime checks.
+
+Start with the individual agent contract, even when no other agents exist. Inspect docs/communication-contract.json in the target scaffold. Then compose cross-agent routes if required.

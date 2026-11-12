@@ -37,3 +37,5 @@ Record a local event using `python scripts/builder.py event PATH --run-id RUN --
 Use docs/communication-design.md, the communication-design skill and templates/message.json. Offline validation: `python scripts/validate_message.py templates/message.json`. It checks structure and vocabulary only; no transport, authentication, deduplication service or lifecycle engine is implemented.
 
 Design deliverables explicitly for both agents and organisations: read docs/deliverable-design.md. Use templates/deliverable.json and `python scripts/validate_deliverable.py templates/deliverable.json`. Structural validation is not verified quality, authority or delivery.
+
+Communication and handoffs are part of individual agent design, not only orchestration. Init and upgrade create docs/communication-contract.json with inactive defaults, preserving existing contracts. Define human-facing handoffs as carefully as agent-facing ones.

@@ -19,3 +19,8 @@
 - [x] Add explicit owner/consumer, format, evidence, review, lifecycle/version/access and handoff contract.
 - [x] Add discoverable skill, questions and offline validator.
 - [x] 18 tests pass; actual quality, approval and delivery verification require host integration.
+
+## Individual communication and handoff clarification
+- [x] Communication/handoff design applies to every individual agent, including human-facing interactions.
+- [x] Init and upgrade create inactive communication contracts without replacing existing ones.
+- [x] 20 tests pass, including new scaffold contract and preservation cases.

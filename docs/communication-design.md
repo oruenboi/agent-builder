@@ -40,3 +40,8 @@ These are behavioral acceptance requirements, not claims that they passed.
 - Anthropic's account of a multi-agent research system: https://www.anthropic.com/research/multi-agent-research-system
 
 These sources motivate shared understanding, explicit responsibility and task coordination. Human organizational evidence does not establish that a particular agent architecture will work. Message schemas, acknowledgement states, idempotency and permission boundaries here are proposed engineering applications, not direct experimental findings from those sources. Validate them in the intended runtime.
+
+## Individual agent design comes first
+Communication and handoffs belong in every individual agent's design, including a single-agent deployment communicating with a person. Define its inbound requests, authorized senders, outbound recipients, response formats, receipt versus task acceptance, expected context, output acceptance, escalation, timeout and cancellation behavior. A human handoff is still a handoff. Do not wait for multi-agent orchestration to specify these boundaries.
+The organisation's routing and coordination plan then composes these individual contracts and checks compatibility. Every receiving role must understand and accept the produced output; every sender must know where responsibility transfers.
+New scaffolds and upgrades include docs/communication-contract.json with inactive, unassigned defaults. Existing contracts are preserved. This is a design record, not an active messaging configuration.
