@@ -1,5 +1,5 @@
 # Agent Builder
-A file-native agent that helps build agents through increasing context, based on Darryl's teaching method. Run it with an assistant that can read and edit files. No model key or package installation is required for the baseline.
+A file-native agent that helps build agents through increasing context, for practical personal use, based on Darryl's context-first method. Run it with an assistant that can read and edit files. No model key or package installation is required for the baseline.
 
 ## Start
 1. Open this folder with your assistant.
@@ -19,7 +19,7 @@ The init target must not exist: existing work is never overwritten. Helpers do n
 - config/stages.json: question bank
 - .agents/skills/: discoverable builder skills
 - templates/: integration and evaluation templates
-- examples/: fictional class project
+- examples/: fictional support-agent example
 - raw/ and wiki/: original Agent in a Folder sourced-wiki foundation
 - devplan/: scope and validation status
 
@@ -27,7 +27,7 @@ The init target must not exist: existing work is never overwritten. Helpers do n
 Actual reasoning, web research and file edits require a host assistant. No live API integration, scheduler, credential store or production deployment is bundled. Test records are examples, not proof of real-world accuracy. Use host-level controls for security.
 
 ## Attribution
-Includes the MIT-licensed Agent in a Folder template by oruenboi at commit 871c2f0ce81d48f92c4ec71f561edeec895221a2, https://github.com/oruenboi/agent-in-a-folder. Original LICENSE, bootstrap and nested wiki/raw instructions retained. The initial fictional glossary example remains explicitly separate from the builder method. Darryl's method is captured from the user's project discussion; engineering safeguards and CLI are proposed implementation additions. No remote repository has been published.
+Includes the MIT-licensed Agent in a Folder template by oruenboi at commit 871c2f0ce81d48f92c4ec71f561edeec895221a2, https://github.com/oruenboi/agent-in-a-folder. Original LICENSE, bootstrap and nested wiki/raw instructions retained. The initial fictional glossary example remains explicitly separate from the builder method. Darryl's method is captured from the user's project discussion; engineering safeguards and CLI are proposed implementation additions.
 
 ## Operating records (v2)
 See docs/operating-model.md and templates/*-record.json. New projects include registry/agents.json, workflows/catalog.json, runs/events/ and learning/proposals/. Existing projects can be upgraded with `python scripts/builder.py upgrade PATH`; existing records are preserved.

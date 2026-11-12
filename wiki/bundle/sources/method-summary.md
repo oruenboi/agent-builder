@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Context-first agent-building method
-description: Summary of user-specified teaching principles and implementation distinction.
+description: Summary of user-specified agent-building principles and implementation distinction.
 sources:
   - id: method-v1
     resource: ../references/method-summary.v1.txt

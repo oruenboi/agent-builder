@@ -29,3 +29,9 @@
 - [x] Default local operational to-do, explicit tracker configuration and preservation-safe upgrades.
 - [x] Add ownership/status/conflict guidance and local locking/revision updater.
 - [x] 24 tests pass; builtin board integration remains unimplemented.
+
+## Public personal-use release
+- [x] Adapt repository positioning for practical personal use; retain upstream MIT attribution.
+- [x] 24 tests and both offline validators pass; diff whitespace check passes. Inspected tracked files and scanned 82 history blobs for common secret patterns; no findings (not an exhaustive security guarantee).
+- [x] Align method documentation to seven checkpoints with progressive prompting throughout.
+- [ ] Publish to the authenticated owner’s GitHub account and verify remote commit.
