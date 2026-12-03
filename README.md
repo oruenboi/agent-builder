@@ -12,7 +12,7 @@ A file-native agent that helps build agents through increasing context, for prac
 `python scripts/builder.py questions knowledge`
 `python scripts/builder.py validate /path/to/new-project`
 `python -m unittest discover -s tests -v`
-The init target must not exist: existing work is never overwritten. Helpers do not connect services or execute generated agents.
+The init target must not exist: existing work is never overwritten. Helpers do not connect services or execute generated agents. The validate command checks scaffold files, local records, and basic references. It reports invalid paths or records with a nonzero exit; it does not verify host behavior.
 
 ## Contents
 - docs/method.md: method, checkpoints and interview approach
@@ -42,3 +42,7 @@ Communication and handoffs are part of individual agent design, not only orchest
 
 ## Task tracking for every agent
 New and upgraded projects get an operational local task list and explicit tracker configuration. See docs/task-management.md. The local updater supports locks and revision checks; builtin kanban adapters are not implemented.
+
+## Host variants
+
+Use [the host setup and smoke-test guide](docs/host-variants.md) to prepare Codex, Hermes and Grok Bot bundles from this same checkout. Exports are local and do not configure the host.

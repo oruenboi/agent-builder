@@ -2,6 +2,8 @@
 import argparse,json,shutil,uuid
 from datetime import datetime,timezone
 from pathlib import Path
+
+from project_records import validate
 ROOT=Path(__file__).resolve().parents[1]
 def init(target,name):
  target=Path(target)
@@ -19,7 +21,7 @@ def init(target,name):
 def upgrade(target):
  p=Path(target)
  if not (p/'project.json').is_file(): raise ValueError('Not a builder project')
- for folder in ['registry','workflows','runs/events','learning/proposals','tasks']:
+ for folder in ['docs','registry','workflows','runs/events','learning/proposals','tasks']:
   (p/folder).mkdir(parents=True,exist_ok=True)
  for file in ['registry/agents.json','workflows/catalog.json']:
   try:
@@ -30,7 +32,6 @@ def upgrade(target):
   with (p/'docs/communication-contract.json').open('x') as f: json.dump(contract,f,indent=2)
  except FileExistsError: pass
 
- (p/'docs').mkdir(exist_ok=True)
  for path,content in [('docs/task-tracking.json',{'mode':'local','source_of_truth':'tasks/todo.json','owner':'project-agent','builtin_adapter':None,'verified':False}),('tasks/todo.json',{'revision':0,'tasks':[]})]:
   try:
    with (p/path).open('x') as f: json.dump(content,f,indent=2)
@@ -48,9 +49,6 @@ def event(target,run_id,workflow_id,agent_id,status,summary):
  with dest.open('x') as f: json.dump(record,f,indent=2)
  return dest
 
-def validate(target):
- p=Path(target)
- return [f for f in ['AGENTS.md','docs/brief.md','devplan/todo.md','project.json','wiki/AGENTS.md','raw/AGENTS.md'] if not (p/f).is_file()]
 def main():
  a=argparse.ArgumentParser();s=a.add_subparsers(dest='command',required=True)
  b=s.add_parser('init');b.add_argument('target');b.add_argument('--name',required=True)
@@ -68,5 +66,7 @@ def main():
  elif args.command=='questions':
   print(json.dumps(next(x for x in json.loads((ROOT/'config/stages.json').read_text()) if x['id']==args.stage),indent=2))
  else:
-  missing=validate(args.target);print('Missing: '+', '.join(missing) if missing else 'Scaffold structure valid; behavioral tests still required.');raise SystemExit(bool(missing))
+  errors=validate(args.target)
+  if errors: a.exit(1, 'Invalid project:\n' + ''.join(f'  - {error}\n' for error in errors))
+  print('Project files valid; behavioral tests still required.')
 if __name__=='__main__': main()
