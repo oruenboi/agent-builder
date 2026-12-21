@@ -35,3 +35,15 @@
 - [x] 24 tests and both offline validators pass; diff whitespace check passes. Inspected tracked files and scanned 82 history blobs for common secret patterns; no findings (not an exhaustive security guarantee).
 - [x] Align method documentation to seven checkpoints with progressive prompting throughout.
 - [x] Published to https://github.com/oruenboi/agent-builder using GitHub CLI. Verified public visibility, MIT license and release commit ff1557a3b371f519a0c515e56401b85dfba192d2 on main. No GitHub CI checks are configured.
+
+## Standalone core cleanup
+- [x] Upgrade legacy workspaces without a docs directory; preserve manually edited files across repeat upgrades.
+- [x] Validate v2 records and basic references through the public CLI.
+- [x] Follow the configured local task file; reject invalid paths without falling back.
+- [x] Add seven regression tests and an offline CI workflow. All 31 tests and both sample validators passed locally. Hosted CI has not run.
+- [ ] Implement and smoke-test the Hermes and Grok Bot adapters separately using the fictional support example.
+
+## Host packaging
+- [x] Add local Codex, Hermes and Grok Bot exports sharing the core Builder.
+- [x] Add a common fictional support test with host-specific setup.
+- [ ] Verify trusted discovery and model behaviour on each live host. No new account settings, app connections or schedules have been changed.

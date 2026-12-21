@@ -8,3 +8,8 @@ Each item needs stable task ID, title, responsible owner and status. Add blocker
 Local updates: python scripts/tasks.py TARGET --task-id T1 --title "Review sources" --owner knowledge-agent --status in_progress --expected-revision 0
 
 The helper preserves other fields, locks writers and checks expected revision before atomic replacement. Conflict means reread and reconcile; don't change the revision argument blindly. A crashed process may leave a lock: inspect before manual recovery, never remove a live lock. This local-file coordination is not a distributed board or an access-control system. For a shared platform use its native transactions/revisions and least-privilege permissions. No agent may take over another owner's task silently.
+
+For local mode, the updater follows `source_of_truth` exactly. The file must
+already exist, use a project-relative `.json` path with forward slashes, and
+stay inside the project. The lock sits alongside that file. If the setting or
+file is invalid, the updater stops rather than writing the default list.
